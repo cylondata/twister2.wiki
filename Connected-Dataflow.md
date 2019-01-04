@@ -258,16 +258,6 @@ message ExecuteMessage {
     bytes graph_serialized = 3;
 }
 
-
-# Major Milestones
-* Design a batch/streaming task graph inside a task 
-* Write/Modify the scheduler for the coarse-grained graph
-* Write/Modify the executor for the coarse-grained graph
-* Communication groups for different task graphs
-* Design the data transfer between different task graphs
-* Get Batch and Streaming task graphs to Work
-* K-Means wrapped inside a task graph
-
 # Related Works
 ## Hybrid/Centralized/Decentralized Task Schedulers
 * Hawk Scheduler

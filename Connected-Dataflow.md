@@ -234,8 +234,11 @@ This would be an extension of TaskExecutor and an implementation of JobListener.
 ## Connected Dataflow Proto Messages
 
 message ExecuteMessage {
+
     string name = 1;
+
     tws.proto.job.Config config = 2;
+
     bytes graph_serialized = 3;
 }
 

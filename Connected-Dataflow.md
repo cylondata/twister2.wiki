@@ -24,7 +24,6 @@ In this option, the driver program is running along with the Job Master which is
 ![Fig.4: Architecture with Driver in Job Master](https://github.com/DSC-SPIDAL/twister2/blob/htg-new/docs/images/Architecture%20With%20Driver%20In%20JobMaster.png)
 
 # Terminology
-
 ## Job 
 A Job is a logical entity submitted by the client. 
 We have the following types of Jobs

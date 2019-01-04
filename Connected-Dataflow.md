@@ -5,6 +5,7 @@ The Connected DataFlow strategy is to compose multiple independent/dependent dat
 # Hybrid Task Scheduler
 
 The main objective of the hybrid task scheduler approach is to overcome the issues and limitations in the existing centralized and distributed task scheduler for processing the big data analytics applications. The centralized task scheduler creates huge traffic because all the requests have to go forward and backward from the workers to the central task scheduler that leads to a performance bottleneck. It provides poor scheduling decisions for long running jobs. However, the distributed task scheduler has the opportunity to make the scheduling decisions in a distributed way. However, the combination of centralized and the distributed task scheduler (hybrid task scheduler) achieves high performance by improving the throughput of the submitted tasks as well as it reduces the traffic. The centralized task scheduler acts as a controller which identify the task graphs available in the hierarchical task graph and schedule the task graphs to the workers. The distributed task scheduler which is running in every worker makes the scheduling decisions to run their individual tasks. The initial design of the hybrid task scheduler is shown in Fig. 2.
+
 ![Fig.2: Hybrid Task Scheduler](https://docs.google.com/drawings/d/1KfbkYTwW1r5cXe2WBVSEM7_cxza81anVeFevheAFCcI/edit?usp=sharing)
 
 # Connected Dataflow Driver Program
@@ -154,7 +155,7 @@ public interface DriverJobListener {
 
  /**
   * received a protocol buffer message from a worker
-  * @param anyMessage received message from the worker
+  * @param anyMessage received a message from the worker
   */
  
   void workerMessageReceived(Any anyMessage, int senderWorkerID);

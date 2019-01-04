@@ -110,14 +110,16 @@ public interface IScaler {
   * @param instancesToAdd
   * @return true if successful
   */
- boolean scaleUpWorkers(int instancesToAdd);
+ 
+boolean scaleUpWorkers(int instancesToAdd);
 
  /**
   * remove some instances of the workers from the job
   * @param instancesToRemove
   * @return true if successful
   */
- boolean scaleDownWorkers(int instancesToRemove);
+ 
+boolean scaleDownWorkers(int instancesToRemove);
 
 }
 
@@ -127,19 +129,22 @@ The Driver will be provided with the following messenger object. Driver will sen
 /**
 * A messenger interface to send messages from the driver to the workers in a job
 */
+
 public interface IDriverMessenger {
 
  /**
   * send a protocol buffer message to all workers in the job
   * @return
   */
+
  boolean broadcastToAllWorkers(Message message);
 
  /**
   * send a protocol buffer message to a list of workers in the job
   * @return
   */
-boolean sendToWorkerList(Message message, List<Integer> workerList);
+  
+  boolean sendToWorkerList(Message message, List<Integer> workerList);
 }
 
 # DriverJobListener Interface
@@ -151,7 +156,8 @@ public interface DriverJobListener {
   * received a protocol buffer message from a worker
   * @param anyMessage received message from the worker
   */
- void workerMessageReceived(Any anyMessage, int senderWorkerID);
+ 
+  void workerMessageReceived(Any anyMessage, int senderWorkerID);
 
  /**
   * this method is invoked when all workers joined the job initially
@@ -159,7 +165,8 @@ public interface DriverJobListener {
   * when all new workers joined the job, it is invoked
   * @param workerList
   */
- void allWorkersJoined(List<JobMasterAPI.WorkerInfo> workerList);
+ 
+  void allWorkersJoined(List<JobMasterAPI.WorkerInfo> workerList);
 
 }
 
@@ -172,13 +179,16 @@ Workers will use this object to send messages to the Driver.
 /**
 * A messenger interface to send messages from a worker to the driver in a job
 */
+
 public interface IWorkerMessenger {
 
  /**
   * send a protocol buffer message to the driver in the job
   * @return
   */
- boolean sendToDriver(Message message);
+ 
+  boolean sendToDriver(Message message);
+
 }
 
 # JobListener Interface
@@ -187,25 +197,29 @@ Workers will use this interface to get events and receive messages.
 /**
 * IWorker should listen on this interface to get messages from the driver
 */
+
 public interface JobListener {
 
  /**
   * called when new instances of workers are added the job
   * @param instancesAdded
   */
- void workersScaledUp(int instancesAdded);
+ 
+void workersScaledUp(int instancesAdded);
 
  /**
   * called when new instances of workers are removed from the job
   * @param instancesRemoved
   */
+
  void workersScaledDown(int instancesRemoved);
 
  /**
   * received a broadcast message from the driver
   * @param anyMessage received message from the driver
   */
- void driverMessageReceived(Any anyMessage);
+ 
+void driverMessageReceived(Any anyMessage);
 
  /**
   * this method is invoked when all workers joined the job initially
@@ -213,7 +227,8 @@ public interface JobListener {
   * when all new workers joined the job, it is invoked
   * @param workerList
   */
- void allWorkersJoined(List<JobMasterAPI.WorkerInfo> workerList);
+ 
+void allWorkersJoined(List<JobMasterAPI.WorkerInfo> workerList);
 
 }
 
@@ -225,6 +240,7 @@ public interface IConnectedDataflowScheduler {
   /* we should get the set of workers to run this dataflow*/
 
   Set<Integer> schedule(DataflowGraph graph);
+
 }
 
 # Connected Dataflow Executor Interface

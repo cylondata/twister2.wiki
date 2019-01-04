@@ -1,18 +1,24 @@
 # Connected DataFlow
 
-The Connected DataFlow strategy is to compose multiple independent/dependent dataflow task graphs into a single entity. A dataflow task graph consists of multiple subtasks which are arranged based on the parent-child relationship between the tasks. In general, a dataflow task graph consists of multiple vertices and edges to connect those vertices. The vertices represent the characteristics of computations and edges represent the communication between those computations. The simple representation of connected dataflow graph is shown in Fig. 1. It is not necessary that the structure of TG1 and TG2 are identical in nature. ![Fig. 1: Connected Dataflow](https://docs.google.com/drawings/d/1MFgGYLzZR4AjJXhYAmZQIrhDtcBfwnqb3mpuJrr2Yxg/edit)
-
+The Connected DataFlow strategy is to compose multiple independent/dependent dataflow task graphs into a single entity. A dataflow task graph consists of multiple subtasks which are arranged based on the parent-child relationship between the tasks. In general, a dataflow task graph consists of multiple vertices and edges to connect those vertices. The vertices represent the characteristics of computations and edges represent the communication between those computations. The simple representation of connected dataflow graph is shown in Fig. 1. It is not necessary that the structure of TG1 and TG2 are identical in nature. ![Fig. 1: Connected Dataflow](https://docs.google.com/drawings/d/1KfbkYTwW1r5cXe2WBVSEM7_cxza81anVeFevheAFCcI/edit?usp=sharing)
 
 # Hybrid Task Scheduler
 
 The main objective of the hybrid task scheduler approach is to overcome the issues and limitations in the existing centralized and distributed task scheduler for processing the big data analytics applications. The centralized task scheduler creates huge traffic because all the requests have to go forward and backward from the workers to the central task scheduler that leads to a performance bottleneck. It provides poor scheduling decisions for long running jobs. However, the distributed task scheduler has the opportunity to make the scheduling decisions in a distributed way. However, the combination of centralized and the distributed task scheduler (hybrid task scheduler) achieves high performance by improving the throughput of the submitted tasks as well as it reduces the traffic. The centralized task scheduler acts as a controller which identify the task graphs available in the hierarchical task graph and schedule the task graphs to the workers. The distributed task scheduler which is running in every worker makes the scheduling decisions to run their individual tasks. The initial design of the hybrid task scheduler is shown in Fig. 2.
-![Fig.2: Hybrid Task Scheduler](https://docs.google.com/presentation/d/10zjZYHoRhkeiE72R0H3RRgKzTJPeLtS6JQgsEHhr3r4/edit#slide=id.p)
+![Fig.2: Hybrid Task Scheduler](https://docs.google.com/drawings/d/1KfbkYTwW1r5cXe2WBVSEM7_cxza81anVeFevheAFCcI/edit?usp=sharing)
+
+# Connected Dataflow Driver Program
+There are two options to run the driver program 
+* Architecture with a separate Driver
+* Architecture with a Driver in the JobMaster
 
 # Architecture With a Separate Driver
+In this option, the driver program run along with the client program which is shown in Fig.3.
 
 ![Fig.3: Architecture with Separate Driver](https://docs.google.com/drawings/d/1KfbkYTwW1r5cXe2WBVSEM7_cxza81anVeFevheAFCcI/edit)
 
 # Architecture With a Driver In JobMaster
+In this option, the driver program is running along with the Job Master which is shown in Fig.4. 
 
 ![Fig.4: Architecture with Driver in Job Master](https://docs.google.com/drawings/d/1cbCV8NJWr43MnMyPnBN7hpSp3ipJG4Hws18xA0m18Oc/edit)
 
@@ -23,7 +29,7 @@ A Job is a logical entity submitted by the client.
 We have the following types of Jobs
  * Allocate a set of resources, a data flow graph can be created inside these resources and run by the user, User programs the IWorker, this is the current mode of operation
  * User programs DataFlow graphs at the client and submit them to the workers. This is the DataFlow connected mode of operation. The client created DataFlow graphs are coarse grain graphs. These graphs are connected using DataSets.
-![Fig. 4: Job](https://docs.google.com/drawings/d/1XaxBNjkR1twA_zraM-gJiqDOBepANMDA2sGJ9Yq_VuM/edit)
+![Fig. 5: Job](https://docs.google.com/drawings/d/1XaxBNjkR1twA_zraM-gJiqDOBepANMDA2sGJ9Yq_VuM/edit)
 
 ## Driver
 The driver program creates and submits dataflow graphs to the workers

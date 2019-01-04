@@ -8,11 +8,11 @@ The Connected DataFlow strategy is to compose multiple independent/dependent dat
 The main objective of the hybrid task scheduler approach is to overcome the issues and limitations in the existing centralized and distributed task scheduler for processing the big data analytics applications. The centralized task scheduler creates huge traffic because all the requests have to go forward and backward from the workers to the central task scheduler that leads to a performance bottleneck. It provides poor scheduling decisions for long running jobs. However, the distributed task scheduler has the opportunity to make the scheduling decisions in a distributed way. However, the combination of centralized and the distributed task scheduler (hybrid task scheduler) achieves high performance by improving the throughput of the submitted tasks as well as it reduces the traffic. The centralized task scheduler acts as a controller which identify the task graphs available in the hierarchical task graph and schedule the task graphs to the workers. The distributed task scheduler which is running in every worker makes the scheduling decisions to run their individual tasks. The initial design of the hybrid task scheduler is shown in Fig. 2.
 ![Fig.2: Hybrid Task Scheduler](https://docs.google.com/presentation/d/10zjZYHoRhkeiE72R0H3RRgKzTJPeLtS6JQgsEHhr3r4/edit#slide=id.p)
 
-# Architecture With Separate Driver
+# Architecture With a Separate Driver
 
 ![Fig.3: Architecture with Separate Driver](https://docs.google.com/drawings/d/1KfbkYTwW1r5cXe2WBVSEM7_cxza81anVeFevheAFCcI/edit)
 
-# Architecture With Driver In JobMaster
+# Architecture With a Driver In JobMaster
 
 ![Fig.4: Architecture with Driver in Job Master](https://docs.google.com/drawings/d/1cbCV8NJWr43MnMyPnBN7hpSp3ipJG4Hws18xA0m18Oc/edit)
 
@@ -27,9 +27,9 @@ We have the following types of Jobs
 
 ## Driver
 The driver program creates and submits dataflow graphs to the workers
-Send messages to workers about the graphs to run
-Receive messages from workers about the graphs completed
-Change resources by asking the resource scheduler for different graphs
+* Send messages to workers about the graphs to run
+* Receive messages from workers about the graphs completed
+* Change resources by asking the resource scheduler for different graphs
 
 ## Scheduler 
 Does high-level scheduling on the DataFlow graphs, for example, if multiple graphs are submitted at once, which graph runs on which resources
@@ -47,9 +47,9 @@ It is easy to write the program in the submitting client main program
 ### Disadvantages
 There is a separate communication from Job Master to Client. So messages go from Workers -> JobMaster -> Driver
 ## At the JobMaster
-User programs the DataFlow in the IDriver interface.
-Now it submits a job with a specific resource requirement.
-We initialize the IDriver at the JobMaster and submits the DataFlows to the workers
+* User programs the DataFlow in the IDriver interface.
+* Now it submits a job with a specific resource requirement.
+* We initialize the IDriver at the JobMaster and submits the DataFlows to the workers
 ### Advantages
 No need for additional communication
 ### Disadvantages
@@ -225,7 +225,14 @@ public interface IConnectedDataflowScheduler {
 
 This would be an extension of TaskExecutor and an implementation of JobListener.  
 
-# Connected Dataflow Proto Messages 
+## Connected Dataflow Proto Messages
+
+message ExecuteMessage {
+    string name = 1;
+    tws.proto.job.Config config = 2;
+    bytes graph_serialized = 3;
+}
+
 
 # Major Milestones
 * Design a batch/streaming task graph inside a task 

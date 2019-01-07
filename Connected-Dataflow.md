@@ -136,18 +136,21 @@ public interface IDriverMessenger {
   * send a protocol buffer message to all workers in the job
   * @return
   */
+
  boolean broadcastToAllWorkers(Message message);
 
  /**
   * send a protocol buffer message to a list of workers in the job
   * @return
   */
+
   boolean sendToWorkerList(Message message, List<Integer> workerList);
 
  /**
   * send a protocol buffer message to a worker in the job
   * @return
   */
+
   boolean sendToWorker(Message message, Integer workerID);
 }
 

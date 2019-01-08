@@ -263,6 +263,16 @@ message ExecuteMessage {
     tws.proto.job.Config config = 2;
 
     bytes graph_serialized = 3;
+
+    WorkerPlan = 4
+}
+
+message ExecuteCompletedMessage {
+    string subgraph_name = 1;
+}
+
+message JobCompletedMessage {
+    string htg_jobname = 1;
 }
 
 # Related Works

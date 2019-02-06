@@ -1,5 +1,3 @@
-# Unit Test Guidelines
-
 ## How to write a Test
 
 We are using Java JUnit for Unit testing.

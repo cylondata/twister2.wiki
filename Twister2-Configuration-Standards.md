@@ -18,6 +18,15 @@ Now if we want this to be applied to a specific operation, we need to add the op
 
 twister2.network.shuffle.memory.limit.stream.keyed-gather.
 
+Now in the configuration files all three properties can be present. In that case, the specific property takes precedent.
+
+twister2.network.shuffle.memory.limit: 1000
+twister2.network.shuffle.memory.limit.stream: 10
+twister2.network.shuffle.memory.limit.stream.keyed-gather: 100
+
+Also every property in the files should have a clear block of description. 
+
+
 
 
 

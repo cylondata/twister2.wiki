@@ -35,8 +35,8 @@ We can use properties like below for stream and op specific properties as well. 
 
 - batch:
   - twister2.network.shuffle.memory.limit: 100
-    - keyed-gather:
-      - twister2.network.shuffle.memory.limit: 1000
+  - keyed-gather:
+    - twister2.network.shuffle.memory.limit: 1000
 
 For example in the above configuration file keyed-gather will get 1000 as the property value. Now if we specify
 

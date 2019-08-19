@@ -33,10 +33,10 @@ Also, every property in the files should have a clear block of description.
 
 We can use properties like below for stream and op specific properties as well. Without using verbose properties as described above. The verbose properties above will take precedence always to the same level hierarchical properties.
 
-batch:
-- twister2.network.shuffle.memory.limit: 100
-  - keyed-gather:
-    - twister2.network.shuffle.memory.limit: 1000
+- batch:
+  - twister2.network.shuffle.memory.limit: 100
+    - keyed-gather:
+      - twister2.network.shuffle.memory.limit: 1000
 
 For example in the above configuration file keyed-gather will get 1000 as the property value. Now if we specify
 

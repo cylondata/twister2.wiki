@@ -1,3 +1,5 @@
+## Verbose Properties
+
 Every configuration property should start with the prefix
 
 **twister2**
@@ -40,7 +42,7 @@ For example in the above configuration file keyed-gather will get 1000 as the pr
 
 twister2.network.shuffle.memory.limit.stream.keyed-gather: 10000
 
-in the same configuration file, it will take precedent. 
+in the same configuration file, it will take precedence. 
 
 
 

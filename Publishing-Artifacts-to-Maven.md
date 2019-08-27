@@ -16,7 +16,8 @@ gpg --send-key [KEY_ID]
 <password>your-jira-pwd</password>
 </server>
 </servers>
-</settings>```
+</settings>
+```
 
 ### GPG Passphrase
 

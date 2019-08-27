@@ -4,7 +4,7 @@
 gpg --full-gen-key
 gpg --send-key [KEY_ID]
 ```
-## Applying following changes to maven's settings.xml
+## Apply following changes to maven's settings.xml
 
 ### JIRA Credentials
 ```xml
